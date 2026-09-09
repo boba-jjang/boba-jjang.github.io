@@ -14,7 +14,7 @@ profile:
     <p>Falls Church, VA</p>
 
 selected_papers: false # publications moved to /publications page
-show_experience: true # show top 3 experience entries from cv.yml
+show_experience: true # show top 2 experience entries from cv.yml
 social: true # includes social icons at the bottom of the page
 
 announcements:
@@ -26,7 +26,7 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a Senior Cyber Engineer at [MITRE](https://www.mitre.org/who-we-are) with a Ph.D. in Computer Engineering, specializing in software and systems security, control-flow integrity, and secure system design, with experience across compiler- and binary-level security, ARM architectures, and software supply-chain verification.
+I am a Senior Cyber Engineer at [MITRE](https://www.mitre.org/who-we-are) with a Ph.D. in Computer Engineering, specializing in software and systems security, control-flow integrity, and secure system design. My work spans compiler- and binary-level security, ARM architectures, and software supply-chain verification, alongside prototyping the containerized systems and analysis pipelines that put those ideas into practice.
 
 Alongside my professional work, I have a strong interest in learning and teaching. Many of the projects on this site are personal deep-dives into topics I'm currently revisiting, like Rust. I share this work publicly to help cement my own understanding, and hopefully, to make the learning process a bit easier for anyone else.
 
@@ -41,9 +41,9 @@ After leaving the program, I spent a year working in industry. During that time,
 
 I joined the **[SSRG Lab](https://ssrg.ece.vt.edu/) at Virginia Tech** under the guidance of **[Dr. Binoy Ravindran](https://binoyravindran.github.io/)**, whom I consider one of the most influential mentors in my life. Under his mentorship, I learned not only how to conduct rigorous research, but also how to approach challenges in life with perspective and resilience. After six years, I earned my **Ph.D. in Computer Engineering in 2024**.
 
-The reason I share this story is tied to something more personal. Recently, I watched *Culinary Class Wars Season 2* (흑백요리사 2), where my favorite chef, **Choi Kang Rok (최강록)**, competed—and won. I was initially uninterested in the show, but learning that he had returned to compete again caught my attention, as I never expected him to do so. After watching the show, what ultimately inspired me to share my own background was his final remark:
+The reason I share this story is tied to something more personal. Recently, I watched _Culinary Class Wars Season 2_ (흑백요리사 2), where my favorite chef, **Choi Kang Rok (최강록)**, competed—and won. I was initially uninterested in the show, but learning that he had returned to compete again caught my attention, as I never expected him to do so. After watching the show, what ultimately inspired me to share my own background was his final remark:
 
-> *재도전해서 좋았다* — "It was good to try again."
+> _재도전해서 좋았다_ — "It was good to try again."
 
 That statement resonated deeply with me and reflected how I feel about my own decision to return and try again.
 

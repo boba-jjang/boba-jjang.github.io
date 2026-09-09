@@ -25,7 +25,7 @@ cv:
         end_date: 2024
         highlights:
           - "GPA: 3.74 / 4.00"
-          - 'Thesis: *Enhancing Software Security through Code Diversification Verification, Control-flow Restriction, and Automatic Compartmentalization*'
+          - "Dissertation: [*Enhancing Software Security through Code Diversification Verification, Control-flow Restriction, and Automatic Compartmentalization*](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/de177382-d986-4482-afd6-7721056d048e/content)"
           - "Research focus: software verification, control-flow integrity, and automated compartmentalization."
 
       - institution: University of South Florida
@@ -37,7 +37,7 @@ cv:
         end_date: 2015
         highlights:
           - "GPA: 3.76 / 4.00"
-          - 'Thesis: *Security of Non-Volatile Memories — Attack Models, Analyses, and Counter-Measures*'
+          - "Thesis: [*Security of Non-Volatile Memories — Attack Models, Analyses, and Counter-Measures*](https://digitalcommons.usf.edu/etd/5709/)"
           - "Research focus: spintronics-based memory security."
 
       - institution: University of South Florida
@@ -57,13 +57,13 @@ cv:
         url: https://www.mitre.org/who-we-are
         start_date: 2025
         end_date: Present
-        summary: "Building automated tooling for software supply-chain verification, secure system architecture analysis, and Multi-Level Security prototyping."
+        summary: "Prototyping containerized data ingestion pipelines, LLM-assisted architecture analysis, and automated software supply-chain verification for government sponsors."
         highlights:
-          - Developed a modular, containerized framework for automated software supply-chain verification, extending [TruffleHog](https://github.com/trufflesecurity/trufflehog) to improve secret-scanning and dependency-analysis coverage across source repositories.
-          - Authored technical documentation and conducted architectural analyses of processor (RISC/CISC) and system design trade-offs to support modernization and performance optimization decisions.
-          - Led the design and deployment of an automated, non-source-artifact assessment pipeline that enables stakeholders to assess contractor proficiency without requiring proprietary source code.
-          - Co-led the architectural design and rapid prototyping of containerized Multi-Level Security (MLS) environments. Developed MVPs to validate robust data protection, labeling challenges, and cross-classification data sharing, directly informing trade-space evaluations for critical federated systems.
-          - Directed automated Infrastructure-as-Code (IaC) analysis workflows and engineered headless system modeling templates (e.g., Cameo), enabling the programmatic extraction of architectural insights from high-level artifacts to conduct predictive risk assessments.
+          - "**Architecture & Prototyping:** Co-led the design and end-to-end prototyping of a containerized AMQP 1.0 data ingestion pipeline built on Protobuf, Rust, Go, Docker/Podman, and PostgreSQL."
+          - "**Sponsor Engagement & Technical Trade-space:** Presented architectural prototypes and sponsor-aligned demonstrations directly to primary DoW sponsors; these engagements informed technical trade-space decisions and prototype priorities."
+          - "**AI-Assisted System Analysis:** Led applied research and prototyping of an LLM-based pipeline using MCP, Python, and OpenCode to extract structured, code-traceable architecture knowledge from legacy codebases, supporting software assessment and modernization."
+          - "**Artifact-Based System Modeling:** Prototyped the analysis of binaries, SBOMs, configurations, and delivery artifacts to assess architectural and technical risk without proprietary source code. Proposed extracting these results into textual notation (e.g., SysML v2) for headless, reproducible system modeling to reduce subjectivity for systems engineers."
+          - "**Supply-Chain Security:** Designed and deployed a modular, containerized software supply-chain verification framework. Extended [TruffleHog](https://github.com/trufflesecurity/trufflehog) with a custom file detector that extracts import statements from repository files, cross-checks them against SBOMs, and flags missing, unused, and internal-only packages. Combined dependency analysis with embedded-secret and configuration-risk detection."
 
       - company: Virginia Tech
         position: Research Assistant
@@ -83,9 +83,8 @@ cv:
         url: https://www.rtx.com/
         start_date: 2017
         end_date: 2018
-        summary: "Documentation compliance for unclassified deliverables while clearance was processing."
         highlights:
-          - Supported documentation compliance for unclassified deliverables pending clearance activation.
+          - Supported documentation compliance for unclassified deliverables.
 
       - company: Penn State University
         position: Teaching Assistant
@@ -105,6 +104,7 @@ cv:
         summary: "Advisor: Dr. Swaroop Ghosh"
         highlights:
           - Researched hardware security and reverse-engineering countermeasures using transistor-level camouflaging and logic obfuscation.
+          - Developed a threshold-voltage-based technique to conceal gate interconnects and logic identities.
 
       - company: University of South Florida
         position: Research Assistant
@@ -115,6 +115,7 @@ cv:
         summary: "Advisor: Dr. Swaroop Ghosh"
         highlights:
           - Researched hardware security primitives leveraging CMOS and spintronic memory technologies, exploring MTJ-based techniques to improve PUF stability and STT-MRAM robustness against magnetic and thermal attacks.
+          - Completed a tape-out of a padframe for prototype fabrication.
 
       - company: Intel
         position: Undergraduate Intern
@@ -132,37 +133,24 @@ cv:
           - Assembly (ARM, x86/64)
           - C
           - C++
+          - Go
           - Haskell
           - Python
           - Rust
-          - TypeScript
           - SQL
 
-      - name: AI & LLMs
+      - name: Security Research
         keywords:
-          - Prompt Engineering
-          - AI-Assisted Development (Claude)
-          - Groq API
-          - LLaMA 3
-          - Whisper
-          - Structured Output Parsing (Zod)
+          - Automated compartmentalization
+          - Control-flow integrity
+          - Software verification
+          - Static and dynamic taint analysis
 
-      - name: Web & Cloud
-        keywords:
-          - Next.js (App Router)
-          - React
-          - Tailwind CSS
-          - PostgreSQL
-          - Prisma ORM
-          - Vercel
-          - Clerk
-
-      - name: Systems & Security
+      - name: Analysis & Tooling
         keywords:
           - angr
           - Binary Ninja
           - CMake
-          - Docker
           - Dyninst
           - GDB
           - Ghidra
@@ -170,3 +158,12 @@ cv:
           - LLVM/Clang
           - QEMU
           - Radare2
+
+      - name: Infrastructure & Protocols
+        keywords:
+          - AMQP 1.0
+          - Docker
+          - GitLab
+          - Podman
+          - PostgreSQL
+          - Protobuf
