@@ -148,7 +148,7 @@ cv:
         url: https://www.psu.edu/
         start_date: 2016
         end_date: 2017
-        summary: "Advisor: Dr. Swaroop Ghosh"
+        summary: "Advisor: [Dr. Swaroop Ghosh](https://pqc-psu.github.io/pennstate-qc-lab/team/)"
         highlights:
           - Researched hardware security and reverse-engineering countermeasures using transistor-level camouflaging and logic obfuscation.
           - Developed a threshold-voltage-based technique to conceal gate interconnects and logic identities.
@@ -159,7 +159,7 @@ cv:
         url: https://www.usf.edu/
         start_date: 2013
         end_date: 2016
-        summary: "Advisor: Dr. Swaroop Ghosh"
+        summary: "Advisor: [Dr. Swaroop Ghosh](https://pqc-psu.github.io/pennstate-qc-lab/team/)"
         highlights:
           - Researched hardware security primitives leveraging CMOS and spintronic memory technologies, exploring MTJ-based techniques to improve PUF stability and STT-MRAM robustness against magnetic and thermal attacks.
           - Completed a tape-out of a padframe for prototype fabrication.
