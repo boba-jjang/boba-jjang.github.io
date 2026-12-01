@@ -1,0 +1,25 @@
+# How VDB checks a pair of binaries.
+# Blue: VDB's own stages. Grey: the two binaries. Red: a reported difference.
+direction: down
+
+van: "Original binary" {class: file}
+div: "Diversified binary" {class: file}
+
+vdb: "VDB, per text section" {
+  class: group
+  dis: "Disassembly and symbolization" {class: defense}
+  cfg: "Control-flow graph construction" {class: defense}
+  norm: "Local variable normalization" {class: defense}
+  chk: "Stuttering bisimulation check" {class: defense}
+  dis -> cfg {class: flow}
+  cfg -> norm {class: flow}
+  norm -> chk {class: flow}
+}
+
+ok: "Functionally equivalent" {class: defense}
+bad: "Counterexample:\nthe text section and lines that differ" {class: attack}
+
+van -> vdb.dis {class: flow}
+div -> vdb.dis {class: flow}
+vdb.chk -> ok {class: flow-defense}
+vdb.chk -> bad {class: flow-attack}

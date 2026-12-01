@@ -1,0 +1,32 @@
+{% comment %}
+  Notice shown at the top of every research project page: the ideas may be
+  used, and the work in which they were presented should be cited.
+
+  Usage:
+    {% include research-notice.liquid %}
+      cites the dissertation.
+    {% include research-notice.liquid work="paper" bibtex="nfm2021-bibtex.txt" key="jang2021verification" %}
+      cites a paper instead: `bibtex` is an entry file in _includes/, and `key`
+      names the download, /assets/bibliography/<key>.bib.
+
+  Each BibTeX entry has one source, its file in _includes/, which also feeds
+  the download. The download is generated from assets/bibliography/<key>.txt:
+  a .bib source with front matter would be picked up by jekyll-scholar and
+  lose its extension.
+{% endcomment %}
+{% assign notice_work = include.work | default: 'dissertation' %}
+{% assign notice_bibtex = include.bibtex | default: 'dissertation-bibtex.txt' %}
+{% assign notice_key = include.key | default: 'jang2024enhancing' %}
+<div class="research-notice">
+  <p>
+    You are welcome to use and build upon the ideas described on this page. If they inform your work, please cite the {{ notice_work }} in which they
+    were presented.
+  </p>
+  <details>
+    <summary>BibTeX</summary>
+    {% highlight bibtex -%}
+    {%- include {{ notice_bibtex }} -%}
+    {%- endhighlight %}
+    <p><a href="{{ '/assets/bibliography/' | append: notice_key | append: '.bib' | relative_url }}">Download the .bib file</a></p>
+  </details>
+</div>

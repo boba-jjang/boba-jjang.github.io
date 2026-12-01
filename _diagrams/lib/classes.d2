@@ -1,0 +1,63 @@
+# Shared visual vocabulary for every research diagram.
+#   node     neutral program element or tool
+#   file     an input or output artifact
+#   group    a boundary around related steps
+#   defense  what the system adds, and good outcomes (blue)
+#   attack   attacker-controlled data, actions and bad outcomes (red)
+#   secret   sensitive data (gold)
+#   cell     a slice of memory
+#   flow*    edges: normal, optional, defense, attack, blocked.
+#            Their labels sit on a page-colored box so the line never
+#            runs through the text.
+style.fill: transparent
+
+classes: {
+  node: {
+    style: {fill: ${surface}; stroke: ${ink}; font-color: ${ink}; stroke-width: 1; border-radius: 6; font-size: 16; bold: false}
+  }
+  file: {
+    shape: page
+    style: {fill: ${surface}; stroke: ${ink}; font-color: ${ink}; stroke-width: 1; font-size: 16; bold: false}
+  }
+  group: {
+    style: {fill: transparent; stroke: ${line}; font-color: ${muted}; stroke-width: 1; stroke-dash: 4; border-radius: 8; font-size: 15; bold: false}
+  }
+  panel: {
+    style: {fill: transparent; stroke: ${line}; font-color: ${ink}; stroke-width: 1; border-radius: 8; font-size: 17; bold: true}
+  }
+  region: {
+    style: {fill: transparent; stroke: ${ink}; font-color: ${muted}; stroke-width: 1; border-radius: 0; font-size: 14; bold: false}
+  }
+  defense: {
+    style: {fill: ${defense_soft}; stroke: ${defense}; font-color: ${ink}; stroke-width: 2; border-radius: 6; font-size: 16; bold: false}
+  }
+  attack: {
+    style: {fill: ${attack_soft}; stroke: ${attack}; font-color: ${ink}; stroke-width: 2; border-radius: 6; font-size: 16; bold: false}
+  }
+  secret: {
+    style: {fill: ${secret_soft}; stroke: ${secret}; font-color: ${ink}; stroke-width: 2; border-radius: 6; font-size: 16; bold: false}
+  }
+  cell: {
+    style: {fill: ${surface}; stroke: ${ink}; font-color: ${muted}; stroke-width: 1; border-radius: 0; font-size: 15; bold: false}
+  }
+  note: {
+    shape: text
+    style: {font-color: ${muted}; font-size: 15; bold: false}
+  }
+  flow: {
+    style: {stroke: ${ink}; font-color: ${muted}; fill: ${paper}; stroke-width: 1; font-size: 14; italic: false}
+  }
+  flow-optional: {
+    style: {stroke: ${muted}; font-color: ${muted}; fill: ${paper}; stroke-width: 1; stroke-dash: 4; font-size: 14; italic: false}
+  }
+  flow-defense: {
+    style: {stroke: ${defense}; font-color: ${defense}; fill: ${paper}; stroke-width: 2; font-size: 14; italic: false}
+  }
+  flow-attack: {
+    style: {stroke: ${attack}; font-color: ${attack}; fill: ${paper}; stroke-width: 2; font-size: 14; italic: false}
+  }
+  flow-blocked: {
+    target-arrowhead.shape: cross
+    style: {stroke: ${attack}; font-color: ${attack}; fill: ${paper}; stroke-width: 2; stroke-dash: 4; font-size: 14; italic: false}
+  }
+}

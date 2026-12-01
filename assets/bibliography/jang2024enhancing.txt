@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /assets/bibliography/jang2024enhancing.bib
+---
+{% include dissertation-bibtex.txt %}

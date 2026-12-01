@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /assets/bibliography/jang2021verification.bib
+---
+{% include nfm2021-bibtex.txt %}

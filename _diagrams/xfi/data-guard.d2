@@ -1,0 +1,25 @@
+# The data-access guard: how a load or store is rebased into the sandbox.
+direction: down
+
+addr: "address the instruction asks for\nfunc_ptr(%rip)" {class: node}
+aslr: "ASLR base of the program" {class: node}
+
+sub: "subtract" {
+  shape: oval
+  class: node
+}
+
+base: "XFI base of this process,\nkept in %gs" {class: defense}
+
+add: "add" {
+  shape: oval
+  class: node
+}
+
+sandbox: "the same data, at its address\ninside the sandbox" {class: defense}
+
+addr -> sub {class: flow}
+aslr -> sub {class: flow}
+sub -> add: "static offset" {class: flow}
+base -> add {class: flow-defense}
+add -> sandbox {class: flow-defense}

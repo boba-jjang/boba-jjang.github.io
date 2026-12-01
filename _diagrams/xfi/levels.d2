@@ -1,0 +1,31 @@
+# XFI isolates the process; XFFI, the follow-on, isolates each function.
+grid-columns: 1
+vertical-gap: 24
+
+xfi: "XFI: one sandbox for the process" {
+  class: panel
+  t: "" {
+    grid-rows: 1
+    grid-columns: 2
+    grid-gap: 0
+    style: {stroke-width: 0; fill: transparent}
+
+    l1: "the program's\ndata" {class: note; width: 150; height: 76}
+    all: "globals of the whole program, in one sandbox" {class: defense; width: 630; height: 76}
+  }
+}
+
+xffi: "XFFI: one compartment for each function" {
+  class: panel
+  t: "" {
+    grid-rows: 1
+    grid-columns: 4
+    grid-gap: 0
+    style: {stroke-width: 0; fill: transparent}
+
+    l1: "each function's\nlocal variables" {class: note; width: 150; height: 76}
+    f1: "locals of main" {class: defense; width: 210; height: 76}
+    f2: "locals of foo" {class: defense; width: 210; height: 76}
+    f3: "locals of bar" {class: defense; width: 210; height: 76}
+  }
+}

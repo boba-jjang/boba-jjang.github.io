@@ -1,0 +1,32 @@
+# The running example: blocks of the original and the diversified binary,
+# and the relation VDB establishes between them. Inserted instructions are
+# stuttering steps: they change nothing observable.
+direction: right
+
+orig: "original binary" {
+  class: group
+  grid-columns: 1
+  grid-gap: 0
+  b0: "main: entry" {class: node; width: 250; height: 64}
+  b1: "call foo" {class: node; width: 250; height: 64}
+  b2: ".label_8: call bar" {class: node; width: 250; height: 64}
+  b3: ".label_9: return" {class: node; width: 250; height: 64}
+}
+
+div: "diversified binary" {
+  class: group
+  grid-columns: 1
+  grid-gap: 0
+  b0: "main: entry\n+ mov rbp, rbp" {class: node; width: 280; height: 64}
+  b1: "+ lea rdi, [rdi]\ncall foo" {class: node; width: 280; height: 64}
+  b2: ".label_11: + nop\ncall bar" {class: node; width: 280; height: 64}
+  b3: ".label_5: return" {class: node; width: 280; height: 64}
+}
+
+# Invisible edge: keeps the two columns side by side.
+orig -> div: {style.opacity: 0}
+
+orig.b0 -- div.b0 {class: flow-defense}
+orig.b1 -- div.b1 {class: flow-defense}
+orig.b2 -- div.b2 {class: flow-defense}
+orig.b3 -- div.b3 {class: flow-defense}

@@ -1,0 +1,7 @@
+@inproceedings{jang2021verification,
+  author    = {Jang, Jae-Won and Verbeek, Freek and Ravindran, Binoy},
+  title     = {Verification of Functional Correctness of Code Diversification
+               Techniques},
+  booktitle = {NASA Formal Methods Symposium (NFM)},
+  year      = {2021}
+}

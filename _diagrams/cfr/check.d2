@@ -1,0 +1,23 @@
+# The check CFR runs before every indirect call, jump and return.
+direction: down
+
+target: "target of an indirect call, jmp, or ret" {class: node}
+
+deny: "its bit set\nin the deny list?" {
+  shape: diamond
+  class: defense
+}
+
+legal: "a legal target for this\nkind of transfer?" {
+  shape: diamond
+  class: defense
+}
+
+ok: "the transfer proceeds" {class: defense}
+stop: "int3: restricted" {class: attack}
+
+target -> deny {class: flow}
+deny -> ok: "no" {class: flow-defense}
+deny -> legal: "yes" {class: flow}
+legal -> ok: "yes" {class: flow-defense}
+legal -> stop: "no" {class: flow-blocked}

@@ -1,0 +1,26 @@
+# Why the tagged pointer is encrypted, and with what.
+direction: down
+
+ptr: "Tagged pointer to relocated data" {
+  class: region
+  grid-rows: 1
+  grid-gap: 0
+  hi: "bits 63-60" {class: cell; width: 120; height: 64}
+  tag: "MTE tag\nbits 59-56" {class: defense; width: 130; height: 64}
+  addr: "address\nbits 55-0" {class: cell; width: 240; height: 64}
+}
+
+key: "One-time-pad key from ARM TRNG (rndr),\none per relocated address" {class: defense}
+
+xor: "XOR" {
+  shape: circle
+  class: node
+  width: 60
+  height: 60
+}
+
+enc: "Encrypted pointer kept by the program\ntag and address both hidden,\ndecrypted only to dereference" {class: node}
+
+ptr -> xor {class: flow}
+key -> xor {class: flow-defense}
+xor -> enc: "encrypt" {class: flow-defense}

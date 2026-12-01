@@ -1,0 +1,16 @@
+# The control-flow guard: where an indirect call, jmp or ret may go.
+direction: down
+
+target: "target of an indirect call, jmp, or ret" {class: node}
+
+check: "static offset\nbelow the end of .text?" {
+  shape: diamond
+  class: defense
+}
+
+ok: "the transfer proceeds" {class: defense}
+stop: "int3: policy violation" {class: attack}
+
+target -> check: "subtract the ASLR base" {class: flow}
+check -> ok: "yes" {class: flow-defense}
+check -> stop: "no" {class: flow-blocked}

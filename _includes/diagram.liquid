@@ -1,0 +1,33 @@
+{% comment %}
+  A research diagram rendered from _diagrams/ by bin/diagrams.
+  Each diagram exists as <path>-light.svg and <path>-dark.svg; _sass/_diagrams.scss
+  shows the one that matches the site theme.
+
+  Usage:
+    {% include diagram.liquid path="shroud/memory" alt="..." caption="..." %}
+  Optional: width="480" caps the displayed width in pixels.
+{% endcomment %}
+{% assign diagram_base = '/assets/img/research/' | append: include.path %}
+<figure class="diagram">
+  <img
+    class="diagram-light"
+    src="{{ diagram_base | append: '-light.svg' | relative_url }}"
+    alt="{{ include.alt }}"
+    {% if include.width %}
+      style="max-width: min(100%, {{ include.width }}px)"
+    {% endif %}
+    loading="lazy"
+  >
+  <img
+    class="diagram-dark"
+    src="{{ diagram_base | append: '-dark.svg' | relative_url }}"
+    alt="{{ include.alt }}"
+    {% if include.width %}
+      style="max-width: min(100%, {{ include.width }}px)"
+    {% endif %}
+    loading="lazy"
+  >
+  {% if include.caption %}
+    <figcaption>{{ include.caption }}</figcaption>
+  {% endif %}
+</figure>

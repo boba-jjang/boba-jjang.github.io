@@ -1,0 +1,45 @@
+# The Heartbleed-style over-read, before and after Shroud.
+# Each panel is a small table: the buffer on top, and under each part
+# what a 400-byte read gets back from it.
+grid-columns: 1
+vertical-gap: 24
+
+before: "Without Shroud: the input and the secret share one tagged buffer" {
+  class: panel
+  t: "" {
+    grid-rows: 2
+    grid-columns: 4
+    grid-gap: 0
+    style: {stroke-width: 0; fill: transparent}
+
+    l1: "buffer[500]\non the stack" {class: note; width: 160; height: 76}
+    in: "attacker's message\n22 bytes" {class: attack; width: 220; height: 76}
+    key: "Secret key" {class: secret; width: 190; height: 76}
+    rest: "rest of buffer" {class: cell; width: 200; height: 76}
+
+    l2: "400-byte read" {class: note; width: 160; height: 56}
+    r1: "returned" {class: cell; width: 220; height: 56}
+    r2: "returned: key leaked" {class: attack; width: 190; height: 56}
+    r3: "returned" {class: cell; width: 200; height: 56}
+  }
+}
+
+after: "With Shroud: only the granules that hold the input keep the pointer's tag" {
+  class: panel
+  t: "" {
+    grid-rows: 2
+    grid-columns: 4
+    grid-gap: 0
+    style: {stroke-width: 0; fill: transparent}
+
+    l1: "buffer, relocated\nand retagged" {class: note; width: 160; height: 76}
+    in: "attacker's message\n2 granules, tag matches" {class: defense; width: 220; height: 76}
+    key: "Secret key\ntag differs" {class: secret; width: 190; height: 76}
+    rest: "rest of buffer\ntag differs" {class: cell; width: 200; height: 76}
+
+    l2: "400-byte read" {class: note; width: 160; height: 56}
+    r1: "returned (32 bytes)" {class: cell; width: 220; height: 56}
+    r2: "tag mismatch: fault" {class: defense; width: 190; height: 56}
+    r3: "never reached" {class: cell; width: 200; height: 56}
+  }
+}

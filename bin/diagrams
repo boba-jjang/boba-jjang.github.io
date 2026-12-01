@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Render every _diagrams/<project>/<name>.d2 to
+# assets/img/research/<project>/<name>-light.svg and <name>-dark.svg.
+# Each diagram is compiled twice, once per palette in _diagrams/lib/.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+src="$root/_diagrams"
+out="$root/assets/img/research"
+
+command -v d2 >/dev/null || { echo "d2 not found; see https://d2lang.com" >&2; exit 1; }
+
+# Tighter than ELK's defaults, so vertical flows stay compact on a page.
+layout=(--elk-nodeNodeBetweenLayers=36 --elk-edgeNodeBetweenLayers=20 --elk-padding="[top=44,left=28,bottom=28,right=28]")
+
+cd "$src"
+trap 'rm -f "$src"/.build-*.d2' EXIT
+
+for file in */*.d2; do
+  project="${file%%/*}"
+  [ "$project" = "lib" ] && continue
+  name="${file%.d2}"
+  mkdir -p "$out/$project"
+  for theme in light dark; do
+    entry=".build-$theme.d2"
+    printf '...@lib/%s\n...@lib/classes\n...@%s\n' "$theme" "$name" > "$entry"
+    if ! log="$(d2 "${layout[@]}" "$entry" "$out/$name-$theme.svg" 2>&1)"; then
+      echo "$name ($theme) failed:" >&2
+      echo "$log" >&2
+      exit 1
+    fi
+  done
+  echo "rendered $name"
+done

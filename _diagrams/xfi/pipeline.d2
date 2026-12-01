@@ -1,0 +1,29 @@
+# How XFI is applied to a program.
+# Blue: XFI's own stages and runtime. Grey: the program's files.
+direction: down
+
+src: "Source code (.c)" {class: file}
+obj: "Object file" {class: file}
+asm: "Assembly (.s)" {class: file}
+
+xfi: "XFI" {
+  class: group
+  sect: "Section offset analysis" {class: defense}
+  rw: "Assembly rewriter" {class: defense}
+  sect -> rw: "data sections and symbols" {class: flow}
+}
+
+out: "Rewritten binary" {class: file}
+
+runtime: "at run time" {
+  class: group
+  crt: "Startup code:\nASLR base, return address scratchpad" {class: defense}
+  lib: "Preloaded library:\ncreates the sandbox, sets %gs" {class: defense}
+}
+
+src -> obj: "musl-gcc" {class: flow}
+src -> asm: "musl-gcc" {class: flow}
+obj -> xfi.sect {class: flow}
+asm -> xfi.rw {class: flow}
+xfi.rw -> out {class: flow}
+out -> runtime: "starts with" {class: flow-defense}

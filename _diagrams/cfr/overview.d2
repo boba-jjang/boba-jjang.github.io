@@ -1,0 +1,71 @@
+# CFR at a glance, after the dissertation's overview figure: the gadgets found
+# in the binary, the bit array they are packed into, the byte array stored
+# with the instrumentation, and the rewritten binary.
+# Addresses are the ones in the running example. Bits are numbered from 0, so
+# bit 4803 is the fourth cell of the row that starts at 4800, and a deny list
+# that ends at bit 4829 is padded with two bits to 4832.
+direction: right
+
+bin: "binary" {class: file}
+
+find: "1. Find the gadgets" {
+  class: group
+  grid-rows: 4
+  grid-columns: 2
+  grid-gap: 0
+  a0: "0x101a" {class: cell; width: 78; height: 42}
+  i0: "ret" {class: cell; width: 116; height: 42}
+  a1: "0x12c3" {class: attack; width: 78; height: 42}
+  i1: "pop rdi; ret" {class: attack; width: 116; height: 42}
+  a2: "..." {class: cell; width: 78; height: 42}
+  i2: "..." {class: cell; width: 116; height: 42}
+  a3: "0x12dd" {class: cell; width: 78; height: 42}
+  i3: "last gadget" {class: cell; width: 116; height: 42}
+}
+
+pack: "2. One bit per address" {
+  class: group
+  grid-columns: 1
+  grid-gap: 10
+
+  r0: "bits 4800 to 4807" {
+    class: region
+    grid-rows: 1
+    grid-gap: 0
+    b0: "0" {class: cell; width: 25; height: 40}
+    b1: "0" {class: cell; width: 25; height: 40}
+    b2: "0" {class: cell; width: 25; height: 40}
+    b3: "1" {class: attack; width: 25; height: 40}
+    b4: "0" {class: cell; width: 25; height: 40}
+    b5: "0" {class: cell; width: 25; height: 40}
+    b6: "0" {class: cell; width: 25; height: 40}
+    b7: "0" {class: cell; width: 25; height: 40}
+  }
+
+  r1: "bits 4824 to 4831, two padded" {
+    class: region
+    grid-rows: 1
+    grid-gap: 0
+    b0: "0" {class: cell; width: 25; height: 40}
+    b1: "0" {class: cell; width: 25; height: 40}
+    b2: "0" {class: cell; width: 25; height: 40}
+    b3: "0" {class: cell; width: 25; height: 40}
+    b4: "0" {class: cell; width: 25; height: 40}
+    b5: "1" {class: attack; width: 25; height: 40}
+    b6: "" {class: cell; width: 25; height: 40; style.opacity: 0.4}
+    b7: "" {class: cell; width: 25; height: 40; style.opacity: 0.4}
+  }
+}
+
+bytes: "3. Store as bytes" {
+  class: group
+  arr: "byte_arr[] =\n{0x00, ...,\n0x00, 0x01}" {class: defense; width: 140; height: 92}
+}
+
+out: "CFR binary" {class: file}
+
+bin -> find {class: flow}
+find -> pack {class: flow}
+pack -> bytes {class: flow}
+bytes -> out {class: flow-defense}
+bin -> out: "binary rewriting" {class: flow-defense}

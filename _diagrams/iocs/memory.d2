@@ -1,0 +1,45 @@
+# The tiny web server overflow, before and after IOCS.
+# Each panel is a small table: memory on top, and under each part what a
+# 1024-byte URL does to it.
+grid-columns: 1
+vertical-gap: 24
+
+before: "Without IOCS: the request object sits on the stack, below the return address" {
+  class: panel
+  t: "" {
+    grid-rows: 2
+    grid-columns: 4
+    grid-gap: 0
+    style: {stroke-width: 0; fill: transparent}
+
+    l1: "stack frame\nof process()" {class: note; width: 150; height: 76}
+    buf: "req.filename\n512 bytes" {class: attack; width: 210; height: 76}
+    rest: "rest of the frame" {class: cell; width: 200; height: 76}
+    ret: "return address" {class: secret; width: 200; height: 76}
+
+    l2: "1024-byte URL" {class: note; width: 150; height: 56}
+    r1: "written" {class: cell; width: 210; height: 56}
+    r2: "overwritten" {class: attack; width: 200; height: 56}
+    r3: "overwritten: hijacked" {class: attack; width: 200; height: 56}
+  }
+}
+
+after: "With IOCS: the request object lives in its own compartment" {
+  class: panel
+  t: "" {
+    grid-rows: 2
+    grid-columns: 4
+    grid-gap: 0
+    style: {stroke-width: 0; fill: transparent}
+
+    l1: "req, moved to\nits own page" {class: note; width: 150; height: 76}
+    buf: "req.filename\n512 bytes" {class: defense; width: 210; height: 76}
+    rest: "rest of the page" {class: defense; width: 200; height: 76}
+    ret: "return address\nstill on the stack" {class: secret; width: 200; height: 76}
+
+    l2: "1024-byte URL" {class: note; width: 150; height: 56}
+    r1: "written" {class: cell; width: 210; height: 56}
+    r2: "confined to the page" {class: defense; width: 200; height: 56}
+    r3: "untouched" {class: cell; width: 200; height: 56}
+  }
+}

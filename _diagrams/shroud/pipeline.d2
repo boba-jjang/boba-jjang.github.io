@@ -1,0 +1,28 @@
+# How Shroud is applied to a program.
+# Blue: Shroud's own stages and runtime. Grey: the program's files.
+direction: down
+
+src: "Source code (.c)" {class: file}
+bin: "Original binary\n(optional)" {class: file}
+dyn: "Dynamic taint analysis" {class: defense; style.stroke-dash: 4}
+
+passes: "Shroud compiler passes on LLVM" {
+  class: group
+  taint: "Static taint analysis" {class: defense}
+  comp: "Compartmentalization analysis" {class: defense}
+  taint -> comp: "unsafe stack data" {class: flow}
+}
+
+out: "Shroud binary" {class: file}
+
+runtime: "libShroud at run time" {
+  class: group
+  mte: "ARM MTE:\ntag relocated data" {class: defense}
+  enc: "ARM TRNG key:\nencrypt tagged pointer" {class: defense}
+}
+
+src -> passes.taint: "bitcode" {class: flow}
+bin -> dyn {class: flow-optional}
+dyn -> passes.taint: "runtime hot spots" {class: flow-optional}
+passes.comp -> out: "relocate + instrument" {class: flow}
+out -> runtime: "calls" {class: flow-defense}

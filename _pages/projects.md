@@ -5,6 +5,7 @@ permalink: /projects/
 description: Side projects, deep-dives, and things I'm currently learning in public.
 nav: true
 nav_order: 3
+display_categories: [research, learning]
 horizontal: false
 ---
 

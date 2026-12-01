@@ -1,0 +1,47 @@
+# From the source to the compartment table: where the compiler put each
+# object, the slot IOCS gives it, and the page it moves to.
+# Objects, offsets and slots are from the recorded run on the tiny server.
+direction: right
+
+stack: "on the stack, as compiled" {
+  class: group
+  grid-columns: 1
+  grid-gap: 0
+  o0: "main: clientaddr at -288(%rbp)" {class: node; width: 310; height: 56}
+  o1: "parse_request: rio at -4128(%rbp)" {class: node; width: 310; height: 56}
+  o2: "process: req at -544(%rbp)" {class: defense; width: 310; height: 56}
+  o3: "writen: n at -56(%rbp)" {class: node; width: 310; height: 56}
+}
+
+table: "compartment table, base in %gs" {
+  class: group
+  grid-columns: 1
+  grid-gap: 0
+  s0: "slot 0" {class: cell; width: 150; height: 56}
+  s1: "slot 8" {class: cell; width: 150; height: 56}
+  s2: "slot 16" {class: defense; width: 150; height: 56}
+  s3: "slot 24" {class: cell; width: 150; height: 56}
+}
+
+pages: "its own page, after IOCS" {
+  class: group
+  grid-columns: 1
+  grid-gap: 0
+  p0: "clientaddr" {class: node; width: 170; height: 56}
+  p1: "rio" {class: node; width: 170; height: 56}
+  p2: "req" {class: defense; width: 170; height: 56}
+  p3: "n" {class: node; width: 170; height: 56}
+}
+
+# Invisible edges: keep the three columns in order, left to right.
+stack -> table: {style.opacity: 0}
+table -> pages: {style.opacity: 0}
+
+stack.o0 -> table.s0 {class: flow}
+stack.o1 -> table.s1 {class: flow}
+stack.o2 -> table.s2 {class: flow-defense}
+stack.o3 -> table.s3 {class: flow}
+table.s0 -> pages.p0 {class: flow}
+table.s1 -> pages.p1 {class: flow}
+table.s2 -> pages.p2 {class: flow-defense}
+table.s3 -> pages.p3 {class: flow}

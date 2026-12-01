@@ -1,0 +1,11 @@
+@phdthesis{jang2024enhancing,
+  author  = {Jang, Jae-Won},
+  title   = {Enhancing Software Security through Code Diversification
+             Verification, Control-flow Restriction, and Automatic
+             Compartmentalization},
+  school  = {Virginia Polytechnic Institute and State University},
+  address = {Blacksburg, VA},
+  year    = {2024},
+  month   = jul,
+  url     = {https://hdl.handle.net/10919/120718}
+}

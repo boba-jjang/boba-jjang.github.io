@@ -1,0 +1,32 @@
+# How IOCS is applied to a program.
+# Blue: IOCS's own stages and runtime. Grey: the program's files. Red: untrusted input.
+direction: down
+
+input: "Untrusted input\n(one HTTP request)" {class: attack}
+src: "Source code (.c)" {class: file}
+
+ident: "Identification" {
+  class: group
+  dta: "Dynamic taint analysis" {class: defense}
+  sta: "Static taint analysis" {class: defense}
+  tree: "Pointer offset trees" {class: defense}
+  dta -> tree: "functions the input reaches" {class: flow}
+  sta -> tree: "tainted objects" {class: flow}
+}
+
+enf: "Enforcement" {
+  class: group
+  create: "Compartment creation" {class: defense}
+  rewrite: "Assembly rewriting" {class: defense}
+  create -> rewrite {class: flow}
+}
+
+out: "Rewritten binary" {class: file}
+lib: "table.so:\ncompartment table at run time" {class: defense}
+
+input -> ident.dta {class: flow-attack}
+src -> ident.sta: "bitcode" {class: flow}
+ident.tree -> enf.create: "objects to protect" {class: flow}
+src -> enf.rewrite: "assembly" {class: flow}
+enf.rewrite -> out {class: flow}
+enf.create -> lib {class: flow-defense}
