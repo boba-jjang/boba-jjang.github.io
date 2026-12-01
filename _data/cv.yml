@@ -174,8 +174,8 @@ cv:
           - Developed analytics modules for the AIM Suite project to measure customer engagement with in-store digital displays.
           - Evaluated MongoDB integration for production deployment, assessing scalability, data modeling, and system compatibility.
 
-    # The resume's ten publications in its order. Years and author order follow
-    # the resume and _bibliography/papers.bib. Each title links to its DOI.
+    # The resume's ten publications in its order. Each title links to its DOI;
+    # years and author order follow the DOI records.
     Publications:
       - title: "sMVX: Multi-Variant Execution on Selected Code Paths"
         url: https://doi.org/10.1145/3652892.3654794
@@ -195,23 +195,17 @@ cv:
         date: 2020
         summary: "**Jae-Won Jang**, et al."
 
-      - title: "MTJ-based State Retentive Flip-Flop with Enhanced-Scan Capability to Sustain Sudden Power Failure"
-        url: https://doi.org/10.1109/TCSI.2015.2440738
-        publisher: "IEEE Transactions on Circuits and Systems I: Regular Papers (TCAS-I)"
-        date: 2019
-        summary: "Anirudh Iyengar, Swaroop Ghosh, and **Jae-Won Jang**"
-
-      - title: "Overview of Circuits, Systems, and Applications of Spintronics"
-        url: https://doi.org/10.1109/JETCAS.2016.2601310
-        publisher: "IEEE Journal on Emerging and Selected Topics in Circuits and Systems (JETCAS)"
-        date: 2018
-        summary: "Swaroop Ghosh, Anirudh Iyengar, Seyedhamidreza Motaman, Rekha Govindaraj, **Jae-Won Jang**, et al."
-
       - title: "Spintronic PUFs for Security, Trust and Authentication"
         url: https://doi.org/10.1145/2809781
         publisher: "ACM Journal on Emerging Technologies in Computing Systems (JETC)"
         date: 2017
-        summary: "Anirudh Iyengar, Kenneth Ramclam, Swaroop Ghosh, **Jae-Won Jang**, and Cheng-Wei Lin"
+        summary: "Anirudh Iyengar, Swaroop Ghosh, Kenneth Ramclam, **Jae-Won Jang**, and Cheng-Wei Lin"
+
+      - title: "Overview of Circuits, Systems, and Applications of Spintronics"
+        url: https://doi.org/10.1109/JETCAS.2016.2601310
+        publisher: "IEEE Journal on Emerging and Selected Topics in Circuits and Systems (JETCAS)"
+        date: 2016
+        summary: "Swaroop Ghosh, Anirudh Iyengar, Seyedhamidreza Motaman, Rekha Govindaraj, **Jae-Won Jang**, et al."
 
       - title: "Performance Impact of Magnetic and Thermal Attack on STTRAM and Low-Overhead Mitigation Techniques"
         url: https://doi.org/10.1145/2934583.2934614
@@ -224,6 +218,12 @@ cv:
         publisher: "International Conference on Computer-Aided Design (ICCAD)"
         date: 2016
         summary: "Swaroop Ghosh, Nasim Khan, Asmit De, and **Jae-Won Jang**"
+
+      - title: "MTJ-based State Retentive Flip-Flop with Enhanced-Scan Capability to Sustain Sudden Power Failure"
+        url: https://doi.org/10.1109/TCSI.2015.2440738
+        publisher: "IEEE Transactions on Circuits and Systems I: Regular Papers (TCAS-I)"
+        date: 2015
+        summary: "Anirudh Iyengar, Swaroop Ghosh, and **Jae-Won Jang**"
 
       - title: "Design and Analysis of Novel SRAM PUFs with Embedded Latch for Robustness"
         url: https://doi.org/10.1109/ISQED.2015.7085443
