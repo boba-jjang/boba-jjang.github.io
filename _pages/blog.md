@@ -2,7 +2,7 @@
 layout: default
 permalink: /blog/
 title: blog
-nav: true
+nav: false # hidden for now; set back to true to restore the blog link
 nav_order: 1
 pagination:
   enabled: true

@@ -56,7 +56,7 @@ navbar_fixed: true
 footer_fixed: true
 search_enabled: true
 socials_in_search: true
-posts_in_search: true
+posts_in_search: false # blog is hidden for now; see _pages/blog.md
 bib_search: true
 
 # Dimensions

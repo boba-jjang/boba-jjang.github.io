@@ -57,8 +57,9 @@ cv:
         url: https://www.mitre.org/who-we-are
         start_date: 2025
         end_date: Present
-        summary: "Prototyping containerized data ingestion pipelines, LLM-assisted architecture analysis, and automated software supply-chain verification for government sponsors."
-        # The bullets follow the two-page PDF (the resume's "lab" build).
+        summary: "Designing and prototyping security technologies for DoW sponsors: non-source artifact assessment, LLM-powered codebase analysis, a containerized Multi-Level Security architecture, and software supply-chain verification."
+        # The bullets follow the two-page PDF (the resume's "lab" build). Three of
+        # them carry a clause more than the PDF has room for.
         highlights:
           - >-
             **Artifact-Based System Modeling:** Designed, implemented, and deployed an automated
@@ -66,7 +67,7 @@ cv:
             software architecture compliance and security posture from SBOMs, container images,
             infrastructure-as-code files, and binaries without access to proprietary source code;
             proposed extracting the results into textual notation (e.g., SysML v2) for headless,
-            reproducible system modeling.
+            reproducible system modeling to reduce subjectivity for systems engineers.
           - >-
             **Sponsor Engagement:** Presented prototypes and demonstrations directly to DoW sponsors,
             including the chief engineer, receiving endorsement for continued development; mentored a
@@ -74,8 +75,9 @@ cv:
           - >-
             **AI-Assisted System Analysis:** Engineered an LLM-powered codebase documentation pipeline
             and orchestration framework using Python, MCP, and OpenCode to automate architecture
-            summarization and structured validation across local and frontier models; its
-            demonstration resulted in directed follow-on work.
+            summarization and structured validation across local and frontier models, extracting
+            structured, code-traceable architecture knowledge from legacy codebases for software
+            assessment and modernization; its demonstration resulted in directed follow-on work.
           - >-
             **Architecture & Prototyping:** Co-led the design and prototyping of a containerized
             Multi-Level Security (MLS) architecture, leading development of MVPs validating data
@@ -87,7 +89,8 @@ cv:
             supply-chain verification framework; extended
             [TruffleHog](https://github.com/trufflesecurity/trufflehog) (Go) with a custom file
             detector that extracts import statements from repository files, cross-checks them against
-            SBOMs, and flags missing, unused, and internal-only packages.
+            SBOMs, and flags missing, unused, and internal-only packages, alongside embedded-secret
+            and configuration-risk detection.
 
       - company: Virginia Tech
         position: Research Assistant
@@ -95,7 +98,7 @@ cv:
         url: https://ssrg.ece.vt.edu/
         start_date: 2018
         end_date: 2024
-        summary: "Ph.D. research with Dr. Binoy Ravindran on compiler- and binary-level security: control-flow integrity, ARM Memory Tagging Extension integration, and automated data compartmentalization."
+        summary: "Ph.D. research with [Dr. Binoy Ravindran](https://binoyravindran.github.io/) on compiler- and binary-level security: automated compartmentalization with ARM's Memory Tagging Extension, control-flow restriction, software fault isolation, and verification of diversified binaries. Project summaries: [Shroud](/projects/shroud/), [IBCS](/projects/iocs/), [CFR](/projects/cfr/), [XFI](/projects/xfi/), [VDB](/projects/vdb/)."
         # As in the PDF: each system's name links to its dissertation chapter,
         # and the bullet ends with a link to its summary page on this site.
         highlights:
@@ -170,6 +173,69 @@ cv:
         highlights:
           - Developed analytics modules for the AIM Suite project to measure customer engagement with in-store digital displays.
           - Evaluated MongoDB integration for production deployment, assessing scalability, data modeling, and system compatibility.
+
+    # The resume's ten publications in its order. Years and author order follow
+    # the resume and _bibliography/papers.bib. Each title links to its DOI.
+    Publications:
+      - title: "sMVX: Multi-Variant Execution on Selected Code Paths"
+        url: https://doi.org/10.1145/3652892.3654794
+        publisher: "International Middleware Conference (Middleware)"
+        date: 2024
+        summary: "Sengming Yeoh, Xiaoguang Wang, **Jae-Won Jang**, and Binoy Ravindran"
+
+      - title: "Verification of Functional Correctness of Code Diversification Techniques"
+        url: https://doi.org/10.1007/978-3-030-76384-8_11
+        publisher: "NASA Formal Methods Symposium (NFM)"
+        date: 2021
+        summary: "**Jae-Won Jang**, Freek Verbeek, and Binoy Ravindran"
+
+      - title: "Threshold-Defined Logic and Interconnect for Protection against Reverse Engineering"
+        url: https://doi.org/10.1109/TCAD.2018.2887056
+        publisher: "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD)"
+        date: 2020
+        summary: "**Jae-Won Jang**, et al."
+
+      - title: "MTJ-based State Retentive Flip-Flop with Enhanced-Scan Capability to Sustain Sudden Power Failure"
+        url: https://doi.org/10.1109/TCSI.2015.2440738
+        publisher: "IEEE Transactions on Circuits and Systems I: Regular Papers (TCAS-I)"
+        date: 2019
+        summary: "Anirudh Iyengar, Swaroop Ghosh, and **Jae-Won Jang**"
+
+      - title: "Overview of Circuits, Systems, and Applications of Spintronics"
+        url: https://doi.org/10.1109/JETCAS.2016.2601310
+        publisher: "IEEE Journal on Emerging and Selected Topics in Circuits and Systems (JETCAS)"
+        date: 2018
+        summary: "Swaroop Ghosh, Anirudh Iyengar, Seyedhamidreza Motaman, Rekha Govindaraj, **Jae-Won Jang**, et al."
+
+      - title: "Spintronic PUFs for Security, Trust and Authentication"
+        url: https://doi.org/10.1145/2809781
+        publisher: "ACM Journal on Emerging Technologies in Computing Systems (JETC)"
+        date: 2017
+        summary: "Anirudh Iyengar, Kenneth Ramclam, Swaroop Ghosh, **Jae-Won Jang**, and Cheng-Wei Lin"
+
+      - title: "Performance Impact of Magnetic and Thermal Attack on STTRAM and Low-Overhead Mitigation Techniques"
+        url: https://doi.org/10.1145/2934583.2934614
+        publisher: "International Symposium on Low Power Electronics and Design (ISLPED)"
+        date: 2016
+        summary: "**Jae-Won Jang** and Swaroop Ghosh"
+
+      - title: "Security and Privacy Threats to On-Chip Non-Volatile Memories and Countermeasures"
+        url: https://doi.org/10.1145/2966986.2980064
+        publisher: "International Conference on Computer-Aided Design (ICCAD)"
+        date: 2016
+        summary: "Swaroop Ghosh, Nasim Khan, Asmit De, and **Jae-Won Jang**"
+
+      - title: "Design and Analysis of Novel SRAM PUFs with Embedded Latch for Robustness"
+        url: https://doi.org/10.1109/ISQED.2015.7085443
+        publisher: "International Symposium on Quality Electronic Design (ISQED)"
+        date: 2015
+        summary: "**Jae-Won Jang** and Swaroop Ghosh"
+
+      - title: "Self-Correcting STTRAM under Magnetic Field Attacks"
+        url: https://doi.org/10.1145/2744769.2744909
+        publisher: "Design Automation Conference (DAC)"
+        date: 2015
+        summary: "**Jae-Won Jang**, Jongsun Park, Swaroop Ghosh, and Swarup Bhunia"
 
     Skills:
       - name: Languages

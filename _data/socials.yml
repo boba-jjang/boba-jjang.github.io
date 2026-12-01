@@ -7,4 +7,4 @@ github_username: boba-jjang # your GitHub username
 linkedin_username: jae-won-jang-a93125394 # your LinkedIn username
 scholar_userid: 1f4sH7IAAAAJ # your Google Scholar ID
 instagram_id: j1_cookbook # your Instagram username
-rss_icon: true # comment this line to hide the RSS icon
+# rss_icon: true # hidden while the blog is; uncomment to show the RSS icon

@@ -71,7 +71,7 @@ layout: default
               </span>
             </div>
             {% if entry.summary %}
-              <p class="experience-summary">{{ entry.summary }}</p>
+              <p class="experience-summary">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
             {% endif %}
           </div>
         {% endfor %}
