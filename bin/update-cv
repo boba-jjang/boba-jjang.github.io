@@ -1,0 +1,24 @@
+#!/bin/sh
+# Copy the built resume PDFs into the site.
+#
+#   bin/update-cv [resume-dir]
+#
+# resume-dir is the checkout of the LaTeX resume (default below). Run `make`
+# there first. The site serves two versions:
+#
+#   Jae-Won_Jang_CV.pdf      two pages: the "lab" build, with every
+#                            publication and the earlier roles
+#   Jae-Won_Jang_Resume.pdf  one page: the "cleared" build
+#
+# resume.pdf is the address the site used before there were two versions. It
+# stays as a copy of the two-page CV so older links keep working.
+set -eu
+
+src="${1:-$HOME/Documents/etc/resume}"
+dst="$(cd "$(dirname "$0")/.." && pwd)/assets/pdf"
+
+cp "$src/Jae-Won_Jang_Resume_Lab.pdf"     "$dst/Jae-Won_Jang_CV.pdf"
+cp "$src/Jae-Won_Jang_Resume_Cleared.pdf" "$dst/Jae-Won_Jang_Resume.pdf"
+cp "$src/Jae-Won_Jang_Resume_Lab.pdf"     "$dst/resume.pdf"
+
+ls -l "$dst"

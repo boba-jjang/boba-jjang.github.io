@@ -35,6 +35,18 @@ layout: default
     {% if page.description %}
       <p class="post-description">{{ page.description }}</p>
     {% endif %}
+    {% if page.cv_downloads %}
+      <p class="cv-downloads">
+        <i class="fa-solid fa-file-pdf"></i>
+        {% for item in page.cv_downloads -%}
+          <a href="{{ item.path | relative_url }}" target="_blank" rel="noopener noreferrer">{{ item.label }}</a>
+          {%- if item.note %} ({{ item.note }}){% endif -%}
+          {%- unless forloop.last -%}
+            <span class="cv-downloads-sep">·</span>
+          {%- endunless %}
+        {% endfor %}
+      </p>
+    {% endif %}
   </header>
 
   <article>

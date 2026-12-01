@@ -218,3 +218,19 @@ ul.timeline li::before {
      color: var(--global-text-color);
 }
 */
+
+/* PDF versions listed under the CV title (page.cv_downloads). */
+.cv-downloads {
+  margin-top: -1.25rem; /* sit just under .post-description */
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+
+  i {
+    margin-right: 0.35rem;
+    color: var(--global-theme-color);
+  }
+
+  .cv-downloads-sep {
+    margin: 0 0.5rem;
+  }
+}

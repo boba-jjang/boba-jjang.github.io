@@ -58,12 +58,36 @@ cv:
         start_date: 2025
         end_date: Present
         summary: "Prototyping containerized data ingestion pipelines, LLM-assisted architecture analysis, and automated software supply-chain verification for government sponsors."
+        # The bullets follow the two-page PDF (the resume's "lab" build).
         highlights:
-          - "**Architecture & Prototyping:** Co-led the design and end-to-end prototyping of a containerized AMQP 1.0 data ingestion pipeline built on Protobuf, Rust, Go, Docker/Podman, and PostgreSQL."
-          - "**Sponsor Engagement & Technical Trade-space:** Presented architectural prototypes and sponsor-aligned demonstrations directly to primary DoW sponsors; these engagements informed technical trade-space decisions and prototype priorities."
-          - "**AI-Assisted System Analysis:** Led applied research and prototyping of an LLM-based pipeline using MCP, Python, and OpenCode to extract structured, code-traceable architecture knowledge from legacy codebases, supporting software assessment and modernization."
-          - "**Artifact-Based System Modeling:** Prototyped the analysis of binaries, SBOMs, configurations, and delivery artifacts to assess architectural and technical risk without proprietary source code. Proposed extracting these results into textual notation (e.g., SysML v2) for headless, reproducible system modeling to reduce subjectivity for systems engineers."
-          - "**Supply-Chain Security:** Designed and deployed a modular, containerized software supply-chain verification framework. Extended [TruffleHog](https://github.com/trufflesecurity/trufflehog) with a custom file detector that extracts import statements from repository files, cross-checks them against SBOMs, and flags missing, unused, and internal-only packages. Combined dependency analysis with embedded-secret and configuration-risk detection."
+          - >-
+            **Artifact-Based System Modeling:** Designed, implemented, and deployed an automated
+            non-source-artifact assessment pipeline as lead developer for a DoW sponsor to evaluate
+            software architecture compliance and security posture from SBOMs, container images,
+            infrastructure-as-code files, and binaries without access to proprietary source code;
+            proposed extracting the results into textual notation (e.g., SysML v2) for headless,
+            reproducible system modeling.
+          - >-
+            **Sponsor Engagement:** Presented prototypes and demonstrations directly to DoW sponsors,
+            including the chief engineer, receiving endorsement for continued development; mentored a
+            junior engineer in preparing a sponsor demonstration.
+          - >-
+            **AI-Assisted System Analysis:** Engineered an LLM-powered codebase documentation pipeline
+            and orchestration framework using Python, MCP, and OpenCode to automate architecture
+            summarization and structured validation across local and frontier models; its
+            demonstration resulted in directed follow-on work.
+          - >-
+            **Architecture & Prototyping:** Co-led the design and prototyping of a containerized
+            Multi-Level Security (MLS) architecture, leading development of MVPs validating data
+            protection, automated labeling, and secure storage; delivered the end-to-end data pipeline
+            (AMQP 1.0, Rust, Go, Protobuf, PostgreSQL), validated on ARM64 and packaged as a three-VM
+            deployment for an air-gapped system.
+          - >-
+            **Supply-Chain Security:** Designed and deployed a modular, containerized software
+            supply-chain verification framework; extended
+            [TruffleHog](https://github.com/trufflesecurity/trufflehog) (Go) with a custom file
+            detector that extracts import statements from repository files, cross-checks them against
+            SBOMs, and flags missing, unused, and internal-only packages.
 
       - company: Virginia Tech
         position: Research Assistant
@@ -72,10 +96,30 @@ cv:
         start_date: 2018
         end_date: 2024
         summary: "Ph.D. research with Dr. Binoy Ravindran on compiler- and binary-level security: control-flow integrity, ARM Memory Tagging Extension integration, and automated data compartmentalization."
+        # As in the PDF: each system's name links to its dissertation chapter,
+        # and the bullet ends with a link to its summary page on this site.
         highlights:
-          - Designed and deployed compiler- and binary-level security mechanisms to enforce control-flow integrity and automated data compartmentalization across untrusted code modules.
-          - Integrated the ARM Memory Tagging Extension (MTE) into a compiler toolchain, strengthening runtime memory safety and fault isolation.
-          - Implemented static and dynamic taint analysis to identify sensitive data paths and compartmentalization targets, automatically rewriting assembly code to isolate protected data regions.
+          - >-
+            Designed and implemented [Shroud](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/de177382-d986-4482-afd6-7721056d048e/content#page=90) on LLVM, leveraging ARM's Memory Tagging
+            Extension (MTE) to compartmentalize sensitive data and encrypt tagged pointers;
+            demonstrated security effectiveness against Heartbleed and Data-Oriented Programming at
+            2–4.2% average overhead (lighttpd, UnixBench, NPB). [\[summary\]](/projects/shroud/)
+          - >-
+            Developed the Input-Based Compartmentalization System ([IBCS](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/de177382-d986-4482-afd6-7721056d048e/content#page=111)) via hybrid taint
+            analysis and assembly rewriting to automatically identify and compartmentalize sensitive
+            data at 3% average overhead (Nginx). [\[summary\]](/projects/iocs/)
+          - >-
+            Developed Control-flow Restriction ([CFR](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/de177382-d986-4482-afd6-7721056d048e/content#page=69)), a hardware-agnostic, binary-level deny
+            list policy to prevent control-flow hijacking attacks, with 5.5–14.3% average overhead on
+            COTS binaries versus 61.5% for BinCFI. [\[summary\]](/projects/cfr/)
+          - >-
+            Implemented [XFI](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/de177382-d986-4482-afd6-7721056d048e/content#page=135), building on the assembly rewriting of IBCS for process-level
+            software fault isolation on x86-64 that enforces data-access and control-flow policies
+            with minimal toolchain modifications. [\[summary\]](/projects/xfi/)
+          - >-
+            Introduced the Verification of Diversified Binary ([VDB](https://vtechworks.lib.vt.edu/server/api/core/bitstreams/de177382-d986-4482-afd6-7721056d048e/content#page=52)) algorithm and proved the
+            functional equivalence of 85,315 functions between original and diversified binaries of
+            GNU Coreutils 8.31 (NFM 2021). [\[summary\]](/projects/vdb/)
 
       - company: Raytheon
         position: Software Engineer
@@ -139,10 +183,13 @@ cv:
           - Rust
           - SQL
 
-      - name: Security Research
+      - name: Systems & Security
         keywords:
+          - ARM MTE
           - Automated compartmentalization
+          - Binary rewriting
           - Control-flow integrity
+          - Software fault isolation
           - Software verification
           - Static and dynamic taint analysis
 
@@ -164,6 +211,7 @@ cv:
           - AMQP 1.0
           - Docker
           - GitLab
+          - MCP
           - Podman
           - PostgreSQL
           - Protobuf
