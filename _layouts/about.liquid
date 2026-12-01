@@ -98,7 +98,37 @@ layout: default
     <!-- Social -->
     {% if page.social %}
       <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
+        <div class="contact-icons">
+          {% if site.contact_email %}
+            {% comment %}
+              Email icon without a mailto link in the page source: each part of the
+              address is stored reversed and joined on click (script below).
+            {% endcomment %}
+            <a
+              href="#"
+              class="contact-email"
+              title="Email: {{ site.contact_email.user }} (at) {{ site.contact_email.domain | replace: '.', ' (dot) ' }}"
+              data-u="{{ site.contact_email.user | split: '' | reverse | join: '' }}"
+              data-d="{{ site.contact_email.domain | split: '' | reverse | join: '' }}"
+            >
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+          {% endif %}
+          {% social_links %}
+        </div>
+        {% if site.contact_email %}
+          <script>
+            document.querySelectorAll('a.contact-email').forEach(function (a) {
+              a.addEventListener('click', function (event) {
+                event.preventDefault();
+                var flip = function (s) {
+                  return s.split('').reverse().join('');
+                };
+                window.location.href = 'mailto:' + flip(a.dataset.u) + '@' + flip(a.dataset.d);
+              });
+            });
+          </script>
+        {% endif %}
 
         <div class="contact-note">{{ site.contact_note }}</div>
       </div>

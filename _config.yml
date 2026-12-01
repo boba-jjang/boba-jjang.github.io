@@ -8,6 +8,12 @@ middle_name:
 last_name: Jang
 contact_note: >
   Email is the best way to reach me.
+# The homepage's email icon. The address is kept in two parts and is never
+# written whole into a page: _layouts/about.liquid stores each part reversed
+# and joins them in the browser when the icon is clicked.
+contact_email:
+  user: jw-jang
+  domain: outlook.com
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
   Senior Cyber Engineer at MITRE. Ph.D. in Computer Engineering from Virginia Tech. Research interests in software and systems security, control-flow integrity, and secure system design.
 footer_text: >
