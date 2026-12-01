@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Security-focused computer engineer who enjoys learning deeply and teaching others.
+subtitle: Security-focused computer engineer who is always learning, and who enjoys mentoring and teaching others.
 
 profile:
   align: right
@@ -26,9 +26,11 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a Senior Cyber Engineer at [MITRE](https://www.mitre.org/who-we-are) with a Ph.D. in Computer Engineering, specializing in software and systems security, control-flow integrity, and secure system design. My work spans compiler- and binary-level security, ARM architectures, and software supply-chain verification, alongside prototyping the containerized systems and analysis pipelines that put those ideas into practice.
+I am a Senior Cyber Engineer at [MITRE](https://www.mitre.org/who-we-are) with a Ph.D. in Computer Engineering from Virginia Tech. My work is in software and systems security: compiler- and binary-level protections, control-flow integrity, and secure system design, along with the prototypes that put those ideas into practice.
 
-Alongside my professional work, I have a strong interest in learning and teaching. Many of the projects on this site are personal deep-dives into topics I'm currently revisiting, like Rust. I share this work publicly to help cement my own understanding, and hopefully, to make the learning process a bit easier for anyone else.
+What drives me more than any one topic is learning. I like taking a concept I do not understand yet, working through it until I can explain it simply, and then helping someone else get there faster. That is how I approach mentoring too, from teaching a programming course as a teaching assistant to mentoring a junior engineer at work: I try to make hard material less intimidating.
+
+I am always looking to improve. Right now that means revisiting fundamentals such as Rust, and learning to use AI well, from small local models to frontier models, as part of how I do research and engineering. The projects on this site are either summaries of my research or notes from what I am learning. I share them publicly to cement my own understanding and, hopefully, to make the learning a bit easier for anyone else.
 
 <details markdown="1" class="bio-aside">
 <summary>More about my background</summary>
